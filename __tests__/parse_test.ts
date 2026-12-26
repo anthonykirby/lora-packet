@@ -259,4 +259,34 @@ describe("parse example payload", () => {
     expect(parsed).toMatchObject(expectedPayload);
     expect(parsed.getMType()).toBe("Rejoin Request");
   });
+
+  it("should parse Rejoin Request (type 1) packets", () => {
+    // MHDR | RejoinType[1] | JoinEUI[8] | DevEUI[8] | RJCount1[2] | MIC
+    const message_hex = "C00107060504030201000F0E0D0C0B0A0908341211223344";
+
+    const expectedPayload = {
+      MHDR: Buffer.from("C0", "hex"),
+      RejoinType: Buffer.from("01", "hex"),
+      JoinEUI: Buffer.from("0001020304050607", "hex"),
+      DevEUI: Buffer.from("08090A0B0C0D0E0F", "hex"),
+      RJCount1: Buffer.from("1234", "hex"),
+      MIC: Buffer.from("11223344", "hex"),
+    };
+
+    const parsed = LoraPayload.fromWire(Buffer.from(message_hex, "hex"));
+
+    expect(parsed).toMatchObject(expectedPayload);
+    expect(parsed.getMType()).toBe("Rejoin Request");
+  });
+
+  it("should print Rejoin Request (type 1) packets", () => {
+    const message_hex = "C00107060504030201000F0E0D0C0B0A0908341211223344";
+
+    const text = LoraPayload.fromWire(Buffer.from(message_hex, "hex")).toString();
+
+    expect(text).toContain("RejoinType[1] | JoinEUI[8] | DevEUI[8] | RJCount1[2]");
+    expect(text).toContain("JoinEUI = 0001020304050607\n");
+    expect(text).toContain("DevEUI = 08090A0B0C0D0E0F\n");
+    expect(text).toContain("RJCount1 = 1234\n");
+  });
 });

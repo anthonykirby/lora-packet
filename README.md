@@ -298,6 +298,7 @@ you'll find helpful.
 
 #### Version history
 
+- 0.9.5 Fix RJCount1 and toString for Rejoin Request type 1
 - 0.9.4 calculate MIC in fromFields for data frames without FPort
 - 0.9.3 move jest to devDependencies
 - 0.9.2 bump ws to 7.5.10, braces to 3.0.3:  Drop test support for node.js \> 16

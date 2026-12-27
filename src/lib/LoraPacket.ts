@@ -61,7 +61,7 @@ const PACKET_STRUCTURES: PacketStructures = {
   REJOIN_TYPE_2: {
     JoinEUI: { start: 2, end: 10 },
     DevEUI: { start: 10, end: 18 },
-    RJCount1: { start: 13, end: 15 },
+    RJCount1: { start: 18, end: 20 },
   },
 };
 
@@ -851,11 +851,11 @@ class LoraPacket {
         msg += "                DevEUI = " + asHexString(this.DevEUI) + "\n";
         msg += "              RJCount0 = " + asHexString(this.RJCount0) + "\n";
       } else if (this.RejoinType[0] === 1) {
-        msg += "          ( MACPayload = RejoinType[1] | JoinEUI[8] | DevEUI[8] | RJCount0[2] )\n";
+        msg += "          ( MACPayload = RejoinType[1] | JoinEUI[8] | DevEUI[8] | RJCount1[2] )\n";
         msg += "            RejoinType = " + asHexString(this.RejoinType) + "\n";
         msg += "               JoinEUI = " + asHexString(this.JoinEUI) + "\n";
         msg += "                DevEUI = " + asHexString(this.DevEUI) + "\n";
-        msg += "              RJCount0 = " + asHexString(this.RJCount0) + "\n";
+        msg += "              RJCount1 = " + asHexString(this.RJCount1) + "\n";
       }
     } else if (this.isDataMessage()) {
       msg += "Message Type = Data" + "\n";

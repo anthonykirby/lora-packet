@@ -155,6 +155,8 @@ function calculateMIC(
         throw new Error("Expected a ConfFCntDownTxDrTxCh with length 4 Expected ( ConfFCnt | TxDr | TxCh)");
       }
 
+      // work on a copy, so the caller's buffer isn't changed
+      ConfFCntDownTxDrTxCh = Buffer.from(ConfFCntDownTxDrTxCh);
       if (payload.getFCtrlACK() || (isUplinkAndIs1_1 && payload.getFPort() === 0)) {
         ConfFCntDownTxDrTxCh.writeUInt16BE(ConfFCntDownTxDrTxCh.readUInt16LE(0));
       } else {

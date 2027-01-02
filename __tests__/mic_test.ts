@@ -217,4 +217,30 @@ describe("MIC checks", () => {
       verifyMIC(packet, FNwkSIntKey_hex, SNwkSIntKey_hex, Buffer.from("0000", "hex"), Buffer.from("00000001", "hex"))
     ).toBe(true);
   });
+
+  it("should not change the ConfFCntDownTxDrTxCh buffer for an uplink ACK in 1.1", () => {
+    const packet = LoraPayload.fromWire(Buffer.from("40736310e0a0000001c86c4b21f18f", "hex"));
+
+    const FNwkSIntKey = Buffer.from("e163635133105cc690cb2d57ba9c31b9", "hex");
+    const SNwkSIntKey = Buffer.from("05ec7c795b2f0b5bcdfa710db52b9d8f", "hex");
+    const FCntMSBytes = Buffer.from("0000", "hex");
+    const ConfFCntDownTxDrTxCh = Buffer.from("01020001", "hex");
+
+    expect(verifyMIC(packet, FNwkSIntKey, SNwkSIntKey, FCntMSBytes, ConfFCntDownTxDrTxCh)).toBe(true);
+    expect(ConfFCntDownTxDrTxCh.toString("hex")).toBe("01020001");
+    // same arguments, same answer
+    expect(verifyMIC(packet, FNwkSIntKey, SNwkSIntKey, FCntMSBytes, ConfFCntDownTxDrTxCh)).toBe(true);
+  });
+
+  it("should not change the ConfFCntDownTxDrTxCh buffer for an uplink without ACK in 1.1", () => {
+    const packet = LoraPayload.fromWire(Buffer.from("40736310e080000001c86cc206cee2", "hex"));
+
+    const FNwkSIntKey = Buffer.from("e163635133105cc690cb2d57ba9c31b9", "hex");
+    const SNwkSIntKey = Buffer.from("05ec7c795b2f0b5bcdfa710db52b9d8f", "hex");
+    const FCntMSBytes = Buffer.from("0000", "hex");
+    const ConfFCntDownTxDrTxCh = Buffer.from("01020001", "hex");
+
+    expect(verifyMIC(packet, FNwkSIntKey, SNwkSIntKey, FCntMSBytes, ConfFCntDownTxDrTxCh)).toBe(true);
+    expect(ConfFCntDownTxDrTxCh.toString("hex")).toBe("01020001");
+  });
 });
